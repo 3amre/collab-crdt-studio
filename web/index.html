@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollabCRDT Studio — Local-First Multi-Peer CRDT Engine</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">◈</div>
+        <div>
+          <h1 class="brand-title">CollabCRDT Studio</h1>
+          <p class="brand-sub">RGA Sequence CRDT · LWW-Element-Set Canvas · Causal Vector Clocks</p>
+        </div>
+      </div>
+
+      <div class="toolbar-cluster">
+        <label class="control-pill">
+          <span>Room</span>
+          <select id="roomSelect" aria-label="Workspace Room">
+            <option value="studio-main">studio-main</option>
+            <option value="architecture-lab">architecture-lab</option>
+            <option value="chaos-sandbox">chaos-sandbox</option>
+          </select>
+        </label>
+
+        <div class="segmented" role="group" aria-label="Peer Count">
+          <button id="btn2Peers" class="seg-btn" data-count="2">2 Peers</button>
+          <button id="btn3Peers" class="seg-btn active" data-count="3">3 Peers</button>
+        </div>
+
+        <div id="convergenceBadge" class="convergence-badge converged">
+          <span class="dot"></span>
+          <span id="convergenceText">CONVERGED</span>
+          <code id="convergenceHash">#000000</code>
+        </div>
+
+        <button id="btnHealAll" class="btn btn-primary" title="Reconnect all partitioned peers and flush held packets">
+          Heal All &amp; Flush
+        </button>
+      </div>
+
+      <div class="toolbar-cluster">
+        <div id="relayStatus" class="relay-pill offline" title="Python SQLite Relay Status">
+          <span class="dot"></span>
+          <span id="relayStatusText">Relay: Checking...</span>
+        </div>
+        <button id="btnSaveSnapshot" class="btn btn-secondary" title="Persist current converged snapshot to SQLite">
+          Save Snapshot
+        </button>
+        <button id="btnRunGC" class="btn btn-secondary" title="Run safe causal-stability tombstone garbage collection">
+          Tombstone GC
+        </button>
+        <button id="btnResetRoom" class="btn btn-danger" title="Clear local & backend state for current room">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Scenario Runner Strip -->
+    <section class="scenario-strip">
+      <div class="scenario-label">Chaos &amp; Conflict Scenarios:</div>
+      <div class="scenario-buttons">
+        <button id="presetSplitBrain" class="btn btn-chip">⚡ Split-Brain Typing &amp; Diagram</button>
+        <button id="presetOutOfOrder" class="btn btn-chip">🔀 Out-of-Order + Duplicate Storm</button>
+        <button id="presetCanvasMerge" class="btn btn-chip">🎨 Concurrent Move + Rename Merge</button>
+        <button id="presetSeedArch" class="btn btn-chip">📐 Seed Microservice Blueprint</button>
+      </div>
+      <div class="mesh-summary">
+        <span>In-Flight: <strong id="inFlightCount">0</strong></span>
+        <span>Partition Held: <strong id="heldQueueCount">0</strong></span>
+      </div>
+    </section>
+
+    <!-- Split-Screen Multi-Peer Simulator -->
+    <main id="peersGrid" class="peers-grid peers-3"></main>
+
+    <!-- Bottom Telemetry & CRDT Inspector -->
+    <section class="inspector-panel">
+      <div class="inspector-header">
+        <div class="inspector-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="network">Network &amp; Causal Log</button>
+          <button class="tab-btn" data-tab="rga">RGA Sequence &amp; Tombstones</button>
+          <button class="tab-btn" data-tab="lww">Canvas LWW-Element-Set</button>
+          <button class="tab-btn" data-tab="matrix">Convergence Matrix</button>
+        </div>
+        <div class="inspector-controls">
+          <label class="control-pill small">
+            <span>Inspect Peer</span>
+            <select id="inspectPeerSelect">
+              <option value="peer-alpha">Peer Alpha</option>
+              <option value="peer-beta">Peer Beta</option>
+              <option value="peer-gamma">Peer Gamma</option>
+            </select>
+          </label>
+          <button id="btnClearLog" class="btn btn-chip small">Clear Log</button>
+        </div>
+      </div>
+
+      <div id="inspectorBody" class="inspector-body"></div>
+    </section>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
